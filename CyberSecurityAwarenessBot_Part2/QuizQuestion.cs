@@ -2,8 +2,8 @@
 {
     public class QuizQuestion
     {
-        public string Question { get; set; }
-        public string CorrectAnswer { get; set; }
+      public string Question { get; set; }
+            public string CorrectAnswer { get; set; }
         public string Explanation { get; set; }
     }
 }

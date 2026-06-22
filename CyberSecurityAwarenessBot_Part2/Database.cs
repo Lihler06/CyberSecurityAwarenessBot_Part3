@@ -5,11 +5,11 @@ namespace CyberSecurityAwarenessBot_Part2
     public class Database
     {
         private string connectionString =
-            "server=localhost;database=cyberbot_db;uid=root;pwd=Lihlithemba_06;";
+          "server=localhost;database=cyberbot_db;uid=root;pwd=Lihlithemba_06;";
 
-        public MySqlConnection GetConnection()
+    public MySqlConnection GetConnection()
         {
-            return new MySqlConnection(connectionString);
+             return new MySqlConnection(connectionString);
         }
     }
 }

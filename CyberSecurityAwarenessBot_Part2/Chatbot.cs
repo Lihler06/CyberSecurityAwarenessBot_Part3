@@ -5,10 +5,10 @@ namespace CyberSecurityAwarenessBot_Part2
 {
     public class Chatbot
     {
-        // Dictionary stores cybersecurity topics and responses
+        //  stores cybersecurity topics and responses
         private Dictionary<string, List<string>> responses;
 
-        // Random object for random responses
+        // object for random responses
         private Random random = new Random();
 
         // Memory feature
@@ -18,7 +18,7 @@ namespace CyberSecurityAwarenessBot_Part2
         {
             responses = new Dictionary<string, List<string>>();
 
-            // PASSWORD RESPONSES
+            // passwords responses
             responses.Add("password", new List<string>
             {
                 "Use strong and unique passwords for every account you use.",
@@ -26,75 +26,74 @@ namespace CyberSecurityAwarenessBot_Part2
                 "Consider using a password manager for better security."
             });
 
-            // PHISHING RESPONSES
-            responses.Add("phishing", new List<string>
+            // phiishing responses
+           responses.Add("phishing", new List<string>
             {
                 "Be cautious of suspicious emails and links.",
-                "Always verify the sender before clicking attachments.",
+                    "Always verify the sender before clicking attachments.",
                 "Scammers often pretend to be trusted organisations."
             });
 
-            // PRIVACY RESPONSES
+            // Privacy respnoses
             responses.Add("privacy", new List<string>
             {
                 "Review your social media privacy settings regularly.",
-                "Avoid sharing sensitive personal information online.",
+           "Avoid sharing sensitive personal information online.",
                 "Use two-factor authentication for extra protection."
             });
 
-            // SCAM RESPONSES
+            //scam responses
             responses.Add("scam", new List<string>
             {
-                "Never share banking details with untrusted sources and people.",
+                  "Never share banking details with untrusted sources and people.",
                 "Online scammers often create fake urgency to pressure victims.",
-                "Be careful of deals or prizes that seem too good to be true."
+            "Be careful of deals or prizes that seem too good to be true."
             });
 
-            // MALWARE RESPONSES
+            // malware responses
             responses.Add("malware", new List<string>
             {
-                "Keep your antivirus software updated regularly.",
-                "Avoid downloading files from untrusted websites.",
-                "Malware can steal personal information from your device."
+             "Keep your antivirus software updated regularly.",
+                  "Avoid downloading files from untrusted websites.",
+                  "Malware can steal personal information from your device."
             });
         }
 
-        public string GetResponse(string userInput)
+          public string GetResponse(string userInput)
         {
            
             userInput = userInput.ToLower();
 
-            // ==============================
+            
             // SENTIMENT DETECTION
-            // ==============================
+            
 
             if (userInput.Contains("worried") ||
-                userInput.Contains("scared") ||
-                userInput.Contains("nervous"))
+             userInput.Contains("scared") ||
+                  userInput.Contains("nervous"))
             {
-                return "It is understandable to feel worried about cybersecurity threats. Staying informed and cautious is the best way to protect yourself online.";
+                   return "It is understandable to feel worried about cybersecurity threats. Staying informed and cautious is the best way to protect yourself online.";
             }
 
-            if (userInput.Contains("frustrated") ||
-                userInput.Contains("angry"))
+           if (userInput.Contains("frustrated") ||
+                  userInput.Contains("angry"))
             {
-                return "Cybersecurity can sometimes feel overwhelming, but taking small steps like using strong passwords and avoiding suspicious links can make a big difference.";
+                   return "Cybersecurity can sometimes feel overwhelming, but taking small steps like using strong passwords and avoiding suspicious links can make a big difference.";
             }
 
-            if (userInput.Contains("curious"))
+              if (userInput.Contains("curious"))
             {
                 return "It's great that you are curious about cybersecurity. Learning more helps you stay safer online.";
             }
 
-            if (userInput.Contains("confused"))
+          if (userInput.Contains("confused"))
             {
                 return "No problem — cybersecurity topics can seem confusing at first. I can help explain them more clearly.";
             }
 
-            // ==============================
+            
             // MEMORY DETECTION
-            // ==============================
-
+            
             if (userInput.Contains("interested in"))
             {
                 if (userInput.Contains("privacy"))
@@ -133,9 +132,9 @@ namespace CyberSecurityAwarenessBot_Part2
                 }
             }
 
-            // ==============================
-            // FOLLOW-UP CONVERSATION FLOW
-            // ==============================
+            
+            //  CONVERSATION FLOW
+            
 
             if (userInput.Contains("tell me more") ||
                 userInput.Contains("another tip") ||
@@ -154,10 +153,9 @@ namespace CyberSecurityAwarenessBot_Part2
                 return "Please first ask about a Cybersecurity topic like Password safety, Phishing, Privacy, Scams, or Malware.";
             }
 
-            // ==============================
-            // KEYWORD RECOGNITION
-            // ==============================
-
+           
+            // Keyword recognition
+            
             foreach (var keyword in responses.Keys)
             {
                 if (userInput.Contains(keyword))
@@ -173,9 +171,9 @@ namespace CyberSecurityAwarenessBot_Part2
                 }
             }
 
-            // ==============================
-            // GENERAL QUESTIONS
-            // ==============================
+            
+            // general conversation handling
+           
 
             if (userInput.Contains("how are you"))
             {
@@ -192,9 +190,9 @@ namespace CyberSecurityAwarenessBot_Part2
                 return "You can ask me about Passwords, Phishing, Scams, Malware, or Privacy.";
             }
 
-            // ==============================
-            // DEFAULT RESPONSE
-            // ==============================
+            
+            // default response
+            
 
             return "I'm not sure I understand. Can you try rephrasing your sentence?";
         }

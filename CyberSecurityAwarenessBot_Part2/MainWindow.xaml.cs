@@ -5,19 +5,19 @@ using System.Collections.Generic;
 
 namespace CyberSecurityAwarenessBot_Part2
 {
-    public partial class MainWindow : Window
+      public partial class MainWindow : Window
     {
-        private Chatbot chatbot;
+           private Chatbot chatbot;
         private SoundPlayer player;
 
 
-    public delegate string ChatbotDelegate(string input);
-        private ChatbotDelegate processMessage;
+      public delegate string ChatbotDelegate(string input);
+          private ChatbotDelegate processMessage;
 
         private List<CyberTask> tasks = new List<CyberTask>();
-        private TaskRepository taskRepository = new TaskRepository();
+           private TaskRepository taskRepository = new TaskRepository();
         // QUIZ
-        private QuizManager quizManager;
+      private QuizManager quizManager;
         private bool quizRunning = false;
 
         public MainWindow()
@@ -27,34 +27,34 @@ namespace CyberSecurityAwarenessBot_Part2
             try
             {
                 player = new SoundPlayer("Greeting.wav");
-                player.Play();
+                 player.Play();
             }
             catch
             {
             }
 
             chatbot = new Chatbot();
-            processMessage = chatbot.GetResponse;
+               processMessage = chatbot.GetResponse;
 
             quizManager = new QuizManager();
 
             ActivityLog.Add("Application Started");
 
             ChatDisplay.AppendText("═══════════════════════════════\n");
-            ChatDisplay.AppendText(" Cybersecurity Awareness Bot\n");
+          ChatDisplay.AppendText(" Cybersecurity Awareness Bot\n");
             ChatDisplay.AppendText("═══════════════════════════════\n\n");
 
             ChatDisplay.AppendText("Bot: Hello! I am your Cybersecurity Awareness Bot.\n");
-            ChatDisplay.AppendText("Bot: Ask me about passwords, phishing, scams, malware, or privacy.\n\n");
+          ChatDisplay.AppendText("Bot: Ask me about passwords, phishing, scams, malware, or privacy.\n\n");
         }
 
-        // SEND BUTTON
+        // Send button
         private void SendButton_Click(object sender, RoutedEventArgs e)
         {
             SendMessage();
         }
 
-        // ENTER KEY SUPPORT
+        // key support
         private void UserInput_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.Key == Key.Enter)
@@ -74,9 +74,9 @@ namespace CyberSecurityAwarenessBot_Part2
 
             string lowerInput = msg.ToLower();
 
-            // =========================
-            // QUIZ MODE
-            // =========================
+            
+            // quiz mode
+            
             if (quizRunning)
             {
                 QuizQuestion currentQuestion =
@@ -136,9 +136,9 @@ namespace CyberSecurityAwarenessBot_Part2
                 return;
             }
 
-            // =========================
-            // NLP TASK DETECTION
-            // =========================
+            
+            // NLP task  detection
+            
 
             if (lowerInput.Contains("add task") ||
                 lowerInput.Contains("create task") ||
@@ -186,10 +186,9 @@ namespace CyberSecurityAwarenessBot_Part2
                 return;
             }
 
-            // =========================
-            // NORMAL CHATBOT
-            // =========================
-
+            
+            // normal Chatbot
+            
             string reply = processMessage(msg);
 
             ChatDisplay.AppendText("Bot: " + reply + "\n\n");
@@ -201,28 +200,28 @@ namespace CyberSecurityAwarenessBot_Part2
             ChatDisplay.ScrollToEnd();
         }
 
-        // QUICK PASSWORD BUTTON
+        // password button
         private void QuickPassword_Click(object sender, RoutedEventArgs e)
         {
             UserInput.Text = "password";
             SendMessage();
         }
 
-        // QUICK PHISHING BUTTON
+        // phishing button
         private void QuickPhishing_Click(object sender, RoutedEventArgs e)
         {
             UserInput.Text = "phishing";
             SendMessage();
         }
 
-        // QUICK PRIVACY BUTTON
+        // privacy button
         private void QuickPrivacy_Click(object sender, RoutedEventArgs e)
         {
             UserInput.Text = "privacy";
             SendMessage();
         }
 
-        // START QUIZ
+        // start quiz
         private void StartQuizButton_Click(object sender, RoutedEventArgs e)
         {
             quizManager = new QuizManager();
@@ -241,7 +240,7 @@ namespace CyberSecurityAwarenessBot_Part2
             ChatDisplay.ScrollToEnd();
         }
 
-        // ADD TASK
+        // ADd task
         private void AddTaskButton_Click(object sender, RoutedEventArgs e)
         {
             CyberTask task = new CyberTask
@@ -266,7 +265,7 @@ namespace CyberSecurityAwarenessBot_Part2
             ChatDisplay.ScrollToEnd();
         }
 
-        // VIEW TASKS
+        // View task
         private void ViewTasksButton_Click(object sender, RoutedEventArgs e)
         {
             ChatDisplay.AppendText("\n===== TASK LIST =====\n");
@@ -304,7 +303,7 @@ namespace CyberSecurityAwarenessBot_Part2
             ChatDisplay.ScrollToEnd();
         }
 
-        // COMPLETE TASK
+        // Complete task
         private void CompleteTaskButton_Click(object sender, RoutedEventArgs e)
         {
             foreach (var task in tasks)
@@ -328,7 +327,7 @@ namespace CyberSecurityAwarenessBot_Part2
             ChatDisplay.ScrollToEnd();
         }
 
-        // ACTIVITY LOG
+        // Actvity log
         private void ActivityLogButton_Click(object sender, RoutedEventArgs e)
         {
             ChatDisplay.AppendText("\n===== ACTIVITY LOG =====\n");
