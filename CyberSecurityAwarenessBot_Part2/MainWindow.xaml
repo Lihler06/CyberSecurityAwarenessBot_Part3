@@ -1,67 +1,114 @@
 ﻿<Window x:Class="CyberSecurityAwarenessBot_Part2.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:CyberSecurityAwarenessBot_Part2"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
-        <Grid Background="#1E1E1E">
+        Title="Cybersecurity Awareness Bot"
+        Height="600"
+        Width="900">
 
-            <!-- Title -->
-            <TextBlock Text="Cybersecurity Awareness Bot"
-               Foreground="Cyan"
-               FontSize="28"
-               FontWeight="Bold"
-               HorizontalAlignment="Center"
-               Margin="0,10,0,0"/>
+    <Grid Background="#1E1E1E">
 
-            <!-- ASCII Style Header -->
-            <TextBlock Text="
-   ██████╗██╗   ██╗██████╗ ███████╗██████╗ 
-  ██╔════╝╚██╗ ██╔╝██╔══██╗██╔════╝██╔══██╗
-  ██║      ╚████╔╝ ██████╔╝█████╗  ██████╔╝
-  ██║       ╚██╔╝  ██╔══██╗██╔══╝  ██╔══██╗
-  ╚██████╗   ██║   ██████╔╝███████╗██║  ██║
-   ╚═════╝   ╚═╝   ╚═════╝ ╚══════╝╚═╝  ╚═╝"
-               Foreground="LightGreen"
-               FontFamily="Consolas"
-               FontSize="12"
-               Margin="20,60,19,0"
-               VerticalAlignment="Top" Height="55"/>
+        <!-- TITLE -->
+        <TextBlock Text="Cybersecurity Awareness Bot"
+                   Foreground="Cyan"
+                   FontSize="28"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"
+                   Margin="0,10,0,0"/>
 
-            <!-- Chat Display -->
-            <TextBox x:Name="ChatDisplay"
-             Margin="20,180,20,80"
-             Background="#2D2D30"
-             Foreground="White"
-             FontSize="14"
-             TextWrapping="Wrap"
-             VerticalScrollBarVisibility="Auto"
-             IsReadOnly="True"/>
+        <!-- CHAT DISPLAY -->
+        <TextBox x:Name="ChatDisplay"
+                 Margin="20,120,20,180"
+                 Background="#2D2D30"
+                 Foreground="White"
+                 FontSize="14"
+                 TextWrapping="Wrap"
+                 VerticalScrollBarVisibility="Auto"
+                 IsReadOnly="True"/>
 
-            <!-- User Input -->
-            <TextBox x:Name="UserInput"
-             Height="35"
-             Margin="20,0,120,20"
-             VerticalAlignment="Bottom"
-             FontSize="14"
-             KeyDown="UserInput_KeyDown"/>
+        <!-- QUICK TOPIC BUTTONS -->
+        <StackPanel Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Bottom"
+                    Margin="0,0,0,130">
 
-            <!-- Send Button -->
-            <Button x:Name="SendButton"
-            Content="Send"
-            Width="80"
-            Height="35"
-            Margin="0,0,20,20"
-            HorizontalAlignment="Right"
-            VerticalAlignment="Bottom"
-            Background="Cyan"
-            Foreground="Black"
-            FontWeight="Bold"
-            Click="SendButton_Click"/>
-        </Grid>
+            <Button Content="Password Tips"
+                    Width="120"
+                    Height="35"
+                    Margin="5"
+                    Click="QuickPassword_Click"/>
+
+            <Button Content="Phishing Tips"
+                    Width="120"
+                    Height="35"
+                    Margin="5"
+                    Click="QuickPhishing_Click"/>
+
+            <Button Content="Privacy Tips"
+                    Width="120"
+                    Height="35"
+                    Margin="5"
+                    Click="QuickPrivacy_Click"/>
+
+        </StackPanel>
+
+        <!-- TASK BUTTONS -->
+        <StackPanel Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Bottom"
+                    Margin="0,0,0,85">
+
+            <Button Content="Add Task"
+                    Width="100"
+                    Height="35"
+                    Margin="5"
+                    Click="AddTaskButton_Click"/>
+
+            <Button Content="View Tasks"
+                    Width="100"
+                    Height="35"
+                    Margin="5"
+                    Click="ViewTasksButton_Click"/>
+
+            <Button Content="Complete Task"
+                    Width="120"
+                    Height="35"
+                    Margin="5"
+                    Click="CompleteTaskButton_Click"/>
+
+            <Button Content="Activity Log"
+                    Width="120"
+                    Height="35"
+                    Margin="5"
+                    Click="ActivityLogButton_Click"/>
+
+            <Button Content="Start Quiz"
+        Width="120"
+        Height="35"
+        Margin="5"
+        Click="StartQuizButton_Click"/>
+
+        </StackPanel>
+
+        <!-- USER INPUT -->
+        <TextBox x:Name="UserInput"
+                 Height="35"
+                 Margin="20,0,120,20"
+                 VerticalAlignment="Bottom"
+                 FontSize="14"
+                 KeyDown="UserInput_KeyDown"/>
+
+        <!-- SEND BUTTON -->
+        <Button x:Name="SendButton"
+                Content="Send"
+                Width="80"
+                Height="35"
+                Margin="0,0,20,20"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Bottom"
+                Background="Cyan"
+                Foreground="Black"
+                FontWeight="Bold"
+                Click="SendButton_Click"/>
 
     </Grid>
 </Window>
